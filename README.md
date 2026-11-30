@@ -1,6 +1,6 @@
 # Ibrahim Arshad — Portfolio
 
-A concise portfolio for reliable AI systems. Agent Runtime Lab, SettleDiff, and Vault Steward each have a short, in-place explanation on the homepage, with a separate evidence-led case study. The site follows the visitor's light/dark setting and has no pinned scroll chapters. CaseZero has been removed; the future voice-and-vision project is not represented yet.
+A concise portfolio for reliable AI systems. vLLM & Inference Engineering, SettleDiff, and Vault Steward each have a short, in-place explanation on the homepage, with a separate evidence-led case study. The site follows the visitor's light/dark setting and has no pinned scroll chapters. CaseZero has been removed; the future voice-and-vision project is not represented yet.
 
 Built with Next.js App Router, TypeScript, CSS Modules, Vitest, and Playwright. The résumé is served from `public/ibrahim-arshad-resume.pdf`.
 
@@ -52,4 +52,5 @@ Start with [`docs/superpowers/specs/2026-10-09-portfolio-editorial-redesign-desi
 
 SettleDiff copy must preserve the distinction between a provider receipt, independent settlement, and paid delivery failure. The [September 28 validation](https://github.com/ibrahim1023/SettleDiff/blob/main/docs/testing/pr2-live-validation-2026-09-28.md) is the primary current evidence; the [older live report](https://github.com/ibrahim1023/SettleDiff/blob/main/docs/testing/live-run-report-2026-08-21.md) is historical context. Vault Steward's repair preview is illustrative and stops before owner approval.
 
-Agent Runtime Lab replaces the former “Currently exploring” paragraph. Its illustration compares saved crash/replay experiments (two attempts, two unprotected effects versus one protected effect) and a separate unavailable-evidence reporting observation. It does not run a live agent. Keep claims bounded to scripted runtime executions and local SQLite receiver safeguards; Deep Agents, LangChain, and LangGraph supply the runtime. Start with the lab's [report](https://github.com/ibrahim1023/agent-runtime-reliability-lab/blob/main/REPORT.md), [demo](https://github.com/ibrahim1023/agent-runtime-reliability-lab/blob/main/docs/demo.md), and [claim map](https://github.com/ibrahim1023/agent-runtime-reliability-lab/blob/main/docs/claim-evidence.md) before changing this story. No general exactly-once or production deployment claim is supported.
+
+Inference measurements distinguish the 2,112-configuration scheduler sweep with simulated outputs from the 2,112 real GPU requests across 12 replays. The November 24 stock-tuning comparison and trace extract are in `public/evidence/vllm/`. PR #39169 is merged; #70785 was open when checked on November 30, 2026. The inference page describes the long-prompt latency and throughput costs alongside the streaming-gap reduction.

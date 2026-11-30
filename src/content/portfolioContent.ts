@@ -1,7 +1,7 @@
 export const identity = {
   name: "Ibrahim Arshad",
   role: "AI Systems Engineer",
-  framing: "I build and evaluate reliable agentic systems.",
+  framing: "I build AI systems and investigate how they execute, scale and fail.",
   selectedWorkCue: "Selected work",
 } as const;
 

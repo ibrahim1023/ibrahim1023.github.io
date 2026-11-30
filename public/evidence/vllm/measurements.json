@@ -1,0 +1,49 @@
+{
+  "recorded_date": "2026-11-24",
+  "scope": "One matched GPU round; diagnostic collected separately",
+  "gpu": "RTX 3090",
+  "vllm": "0.33.0",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "dtype": "BF16",
+  "scheduler_sweep": {
+    "configurations": 2112,
+    "model_outputs": "simulated",
+    "source": "experiments/scheduler_kv/stock_headroom_sweep.jsonl",
+    "scheduler_commit": "61efa50b1660a2b8148878af4321d25cad5e07d3",
+    "sha256": "88d7c7c63c0ba276cf0a737c69b14623b3b889a2fba2e1b4a45f4b6ff6bac048"
+  },
+  "gpu_replay": {
+    "replays": 12,
+    "requests_per_replay": 176,
+    "requests": 2112,
+    "matched_rounds": 1,
+    "source": "round-0-62345050/comparison.json",
+    "sha256": "2ac654e50c7ad9347fb8a517b60428115ebd8143068a8343719aa5e4efc0cec8"
+  },
+  "diagnostic": {
+    "requests": 66,
+    "analyzed_gaps": 275,
+    "decode_streams": 17,
+    "excluded_decode_streams": 1,
+    "excluded_missing_records": 26,
+    "source": "diagnostic/trace-62345050/attribution.json",
+    "sha256": "11a953ad43a303ca898ce108bb7cfd24d84ec1ecdc03e88cec7dcad78c471e0c",
+    "representative": {
+      "request_index": 26,
+      "client_gap_ms": 303.9550893008709,
+      "engine_gap_ms": 290.660812985152,
+      "overlap_ms": 285.9663162380457,
+      "client_after_engine_ms": 17.988773062825203,
+      "intervening_steps": 0,
+      "scheduled_without_emitting": 0
+    },
+    "return_batch": {
+      "step": 1005,
+      "prefill_tokens": 2032,
+      "decode_tokens": 16
+    },
+    "limits": "Asynchronous engine intervals include queueing and do not establish CUDA kernel duration."
+  },
+  "provenance": "Extracted from saved experiment artifacts and checked against the local vLLM LEARNING.md. Counts for the simulated sweep and GPU replays describe different experiments."
+}

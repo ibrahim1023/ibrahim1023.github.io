@@ -31,6 +31,6 @@ export const stack = [
   ["Agents & verification", "Deep Agents · LangChain · LangGraph · PydanticAI · Context.dev · MCP · x402 · LangSmith"],
   ["Data & delivery", "PostgreSQL · SQLite · Supabase · Convex · Docker · AWS · Vercel"],
   ["Other platforms", "Clerk · GitHub Actions"],
-  ["Model & voice", "OpenAI · Ollama · Cerebras · ElevenLabs"],
+  ["Inference & models", "vLLM · MLX · OpenAI · Ollama · Cerebras · ElevenLabs"],
   ["AI-assisted development", "Claude Code · Codex · Cursor · Devin"],
 ] as const;

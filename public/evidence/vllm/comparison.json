@@ -1,0 +1,134 @@
+[
+  {
+    "setting": "default",
+    "profile": "burst",
+    "decode_gap_ms": 308.2172772847116,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 3012.4289258383214,
+    "long_ttft_ms": 2092.837478965521,
+    "throughput": 716.031765286948,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "default",
+    "profile": "spaced",
+    "decode_gap_ms": 299.24191860482097,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 492.60760098695755,
+    "long_ttft_ms": 658.5240489803255,
+    "throughput": 511.0937941723364,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "budget512",
+    "profile": "burst",
+    "decode_gap_ms": 110.29296088963747,
+    "decode_over_gate": 46,
+    "short_ttft_ms": 4287.94127702713,
+    "long_ttft_ms": 3460.856132209301,
+    "throughput": 699.3956226545291,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "budget512",
+    "profile": "spaced",
+    "decode_gap_ms": 92.74022001773119,
+    "decode_over_gate": 0,
+    "short_ttft_ms": 555.6081407703459,
+    "long_ttft_ms": 767.9680259898305,
+    "throughput": 511.5079659509175,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "cap512",
+    "profile": "burst",
+    "decode_gap_ms": 308.3660341799259,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 3602.6511820964515,
+    "long_ttft_ms": 2504.9013113602996,
+    "throughput": 708.5994188829847,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "cap512",
+    "profile": "spaced",
+    "decode_gap_ms": 131.79300678893924,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 310.17006281763315,
+    "long_ttft_ms": 874.3359469808638,
+    "throughput": 507.17109703885245,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "adaptive512",
+    "profile": "burst",
+    "decode_gap_ms": 309.92605071514845,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 3611.4209899678826,
+    "long_ttft_ms": 2500.175731256604,
+    "throughput": 708.7762634419465,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "adaptive512",
+    "profile": "spaced",
+    "decode_gap_ms": 132.3532508686185,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 309.4697571359575,
+    "long_ttft_ms": 876.3018818572164,
+    "throughput": 507.2832234709438,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "watermark15",
+    "profile": "burst",
+    "decode_gap_ms": 310.8099978417158,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 3175.4413950257003,
+    "long_ttft_ms": 2998.292021919042,
+    "throughput": 713.3264591422628,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "watermark15",
+    "profile": "spaced",
+    "decode_gap_ms": 302.0170391537249,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 494.17088413611054,
+    "long_ttft_ms": 657.9235270619392,
+    "throughput": 511.1858389516749,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "relaxed",
+    "profile": "burst",
+    "decode_gap_ms": 307.63043789193034,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 3007.4615739285946,
+    "long_ttft_ms": 2108.853126876056,
+    "throughput": 715.7493021875266,
+    "preemptions": 0.0,
+    "overlap": 32
+  },
+  {
+    "setting": "relaxed",
+    "profile": "spaced",
+    "decode_gap_ms": 303.19968983531,
+    "decode_over_gate": 48,
+    "short_ttft_ms": 487.90602711960673,
+    "long_ttft_ms": 648.8679707981646,
+    "throughput": 511.2447665292825,
+    "preemptions": 0.0,
+    "overlap": 32
+  }
+]

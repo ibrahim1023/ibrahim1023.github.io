@@ -38,6 +38,11 @@
 .steps strong { display: block; color: var(--page-accent); font-size: .9rem; }
 .steps span { display: block; margin-top: .35rem; color: var(--page-muted); font-size: .8rem; }
 .next { padding-block: 3rem; text-align: right; }
+.measurements { width: 100%; border-collapse: collapse; margin-block: 1.5rem; text-align: left; font-size: .8rem; }
+.measurements caption { text-align: left; color: var(--page-muted); font-size: .7rem; padding-bottom: .7rem; }
+.measurements th, .measurements td { padding: .8rem .5rem; border-bottom: 1px solid var(--page-line); vertical-align: top; }
+.measurements th { font-weight: 550; }
+.measurements td { color: var(--page-accent); white-space: nowrap; }
 .next a { font-size: clamp(1.2rem, 2.2vw, 1.8rem); letter-spacing: -.04em; }
 .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.3rem 2rem; border-top: 1px solid var(--page-line); }
 .footer nav { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; }

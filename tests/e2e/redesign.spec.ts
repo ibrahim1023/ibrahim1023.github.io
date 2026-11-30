@@ -1,24 +1,18 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("runtime lab replays recorded effects and keeps unavailable evidence unknown", async ({ page }) => {
+test("inference preview exposes the recorded pause and stock tuning costs", async ({ page }) => {
   await page.goto("/#work");
-  const lab = page.locator("[data-runtime-preview]");
-  const stage = lab.locator("[data-phase]");
-  await stage.scrollIntoViewIfNeeded();
-  await lab.getByRole("button", { name: /Replay Agent Runtime/ }).click();
-  await expect(stage).toHaveAttribute("data-phase", "0");
-  await expect(stage).toHaveAttribute("data-phase", "4");
-  await expect(stage).toContainText("Two attempts. One protected effect.");
-  await lab.getByRole("button", { name: /Unprotected recovery/ }).click();
-  await expect(stage).toHaveAttribute("data-phase", "4");
-  await expect(stage).toContainText("Two attempts. Two committed effects.");
-  await lab.getByRole("button", { name: /Unavailable evidence/ }).click();
+  const section = page.locator("[data-inference-preview]");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByText("304 ms", { exact: true })).toBeVisible();
+  await expect(section.getByText("291 ms", { exact: true })).toBeVisible();
+  await section.getByRole("button", { name: /Compare stock settings/ }).click();
+  await expect(section.getByText("3.46 s", { exact: true })).toBeVisible();
+  await expect(section.getByText("699 tok/s", { exact: true })).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(stage).toHaveAttribute("data-phase", "4");
-  await expect(stage).toContainText("Committed effects · unknown");
-  await expect(stage).toContainText("Separate reporting experiment");
-  await expect(lab.getByRole("link", { name: "Case study ↗" })).toHaveAttribute("href", "/projects/agent-runtime-lab/");
+  await expect(section.getByText("110 ms", { exact: true })).toBeVisible();
+  await expect(section.getByRole("link", { name: "Case study ↗" })).toHaveAttribute("href", "/projects/inference/");
 });
 
 test("homepage has three concise projects and accessible evidence controls", async ({ page }) => {
@@ -127,7 +121,7 @@ for (const width of [320, 390, 1440]) {
   test(`project previews fit at ${width}px without horizontal overflow`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
     await page.goto("/");
-    for (const selector of ["[data-runtime-preview]", "[data-settlediff-preview]", "[data-vault-preview]"]) {
+    for (const selector of ["[data-inference-preview]", "[data-settlediff-preview]", "[data-vault-preview]"]) {
       const section = page.locator(selector);
       await section.scrollIntoViewIfNeeded();
       await expect(section).toBeVisible();
@@ -165,21 +159,22 @@ test("reduced motion and no JavaScript retain the final evidence", async ({ brow
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.locator("[data-preview-result]")).toContainText("VERIFIED");
-  await expect(page.locator("[data-runtime-preview]")).toContainText("Two attempts. One protected effect.");
-  await expect(page.locator("[data-runtime-preview] [data-phase]")).toHaveAttribute("data-phase", "4");
+  await expect(page.locator("[data-inference-preview]")).toContainText("304 ms");
   await expect(page.locator("[data-vault-status]")).toContainText("awaiting approval");
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
   await context.close();
 });
 
 test("all case studies are direct-entry pages and CaseZero route is absent", async ({ page }) => {
-  for (const [slug, name] of [["agent-runtime-lab", "Agent Runtime Lab"], ["settlediff", "SettleDiff"], ["vault-steward", "Vault Steward"]] as const) {
+  for (const [slug, name] of [["inference", "vLLM & Inference Engineering"], ["settlediff", "SettleDiff"], ["vault-steward", "Vault Steward"]] as const) {
     await page.goto(`/projects/${slug}/`);
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
     await expect(page.getByRole("link", { name: "Résumé ↗" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Back to projects/ })).toHaveAttribute("href", "/#work");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
-  const removed = await page.goto("/projects/casezero/");
-  expect(removed?.status()).toBe(404);
+  for (const slug of ["casezero", "agent-runtime-lab"]) {
+    const removed = await page.goto(`/projects/${slug}/`);
+    expect(removed?.status()).toBe(404);
+  }
 });
