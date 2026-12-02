@@ -1,0 +1,47 @@
+{
+  "updated": "2026-12-02",
+  "items": [
+    {
+      "number": 77,
+      "title": "fix: fill SQLite scheduler batches from the assigned partition",
+      "repository": "airbnb/skipper",
+      "url": "https://github.com/airbnb/skipper/pull/77",
+      "status": "Open"
+    },
+    {
+      "number": 68738,
+      "title": "[Serve][LLM] Speed up complete prefix-tree edge matches",
+      "repository": "ray-project/ray",
+      "url": "https://github.com/ray-project/ray/pull/68738",
+      "status": "Open"
+    },
+    {
+      "number": 71049,
+      "title": "[Bugfix][Core] Skip blocked grammars in PP prefill estimates",
+      "repository": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm/pull/71049",
+      "status": "Open"
+    },
+    {
+      "number": 70785,
+      "title": "[Bugfix][Core] Refresh PP prefill estimates after prefix-cache invalidation",
+      "repository": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm/pull/70785",
+      "status": "Open"
+    },
+    {
+      "number": 242,
+      "title": "fix(executor): release substate iterator on early exit",
+      "repository": "0xsoniclabs/aida",
+      "url": "https://github.com/0xsoniclabs/aida/pull/242",
+      "status": "Open"
+    },
+    {
+      "number": 2331,
+      "title": "fix(langgraph): handle null thread checkpoint in RemoteGraph.getState",
+      "repository": "langchain-ai/langgraphjs",
+      "url": "https://github.com/langchain-ai/langgraphjs/pull/2331",
+      "status": "Merged"
+    }
+  ]
+}

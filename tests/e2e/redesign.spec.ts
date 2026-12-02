@@ -1,6 +1,26 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test("contributions refetch the CI README on each page load", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  let requests = 0;
+  await page.route("https://raw.githubusercontent.com/ibrahim1023/ibrahim1023/main/README.md*", async route => {
+    requests += 1;
+    await route.fulfill({
+      contentType: "text/plain",
+      body: `<!-- PRS:START -->\n- [Merged] [#${requests}](https://github.com/example/engine/pull/${requests}) fix: contribution ${requests} in \`example/engine\`\n<!-- PRS:END -->`,
+    });
+  });
+  await page.goto("/");
+  const section = page.locator("[data-contributions]");
+  await expect(section.getByRole("link", { name: /fix: contribution 1/ })).toBeVisible();
+  await page.reload();
+  await expect(section.getByRole("link", { name: /fix: contribution 2/ })).toBeVisible();
+  await expect(section.getByRole("link", { name: /fix: contribution 1/ })).toHaveCount(0);
+  await section.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test("inference preview exposes the recorded pause and stock tuning costs", async ({ page }) => {
   await page.goto("/#work");
   const section = page.locator("[data-inference-preview]");
