@@ -13,10 +13,10 @@ export function PortfolioExperience() {
     <SiteHeader />
     <main id="main">
       <IntroSection />
+      <OpenSourceContributions />
       <div id="work" className={styles.project} data-project-root="inference"><InferencePreview /></div>
       <div className={styles.project} data-project-root="settlediff"><SettleDiffPreview /></div>
       <div className={styles.project} data-project-root="vault-steward"><VaultStewardPreview /></div>
-      <OpenSourceContributions />
     </main>
     <ProfileFooter />
   </div>;
