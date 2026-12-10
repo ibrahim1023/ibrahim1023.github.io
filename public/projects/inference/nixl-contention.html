@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A vLLM engineering case study tracing a shared KV-cache stall through CPU replay, real NIXL transfers, and a GPU timing experiment.">
+<link rel="canonical" href="https://ibrahim1023.github.io/projects/inference/nixl-contention.html">
+<title>When one slow decoder stalls another | vLLM case study</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f7f5ed; --card: #fffdf6; --ink: #14251f; --muted: #4d5b51;
+  --line: #cbcfc1; --green: #125a4b; --soft: #dcece3; --amber: #8f3d17;
+  --amber-soft: #f7e5d4; --navy: #182d28; --lime: #d9ec9c;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.62 var(--sans); }
+a { color: var(--green); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #9a4d24; outline-offset: 4px; }
+.wrap { max-width: 1090px; width: calc(100% - 56px); margin: 0 auto; }
+nav { display: flex; gap: 1.1rem; flex-wrap: wrap; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+nav a { font-size: .87rem; font-weight: 650; text-decoration: none; }
+nav a:first-child { margin-right: auto; color: var(--ink); }
+header { padding: clamp(2.6rem, 7vw, 5.9rem) 0 3.6rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(235px, .7fr); gap: clamp(2rem, 6vw, 5rem); align-items: end; }
+.eyebrow, .label { font: 650 .74rem/1.35 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.eyebrow { color: var(--green); margin: 0 0 1.05rem; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: .99; font-weight: 500; letter-spacing: -.048em; margin: 0; }
+h1 { font-size: clamp(3.15rem, 7.8vw, 6.05rem); max-width: 13ch; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.85rem); }
+h3 { font-size: 1.15rem; margin: 0 0 .45rem; line-height: 1.3; }
+p { margin: 0 0 .9rem; }
+.lede { margin: 1.2rem 0 0; max-width: 60ch; font-size: 1.08rem; color: var(--muted); }
+.hero-stat { background: var(--navy); color: #fffdf6; padding: 1.5rem 1.65rem; border-radius: 10px; }
+.hero-stat .label { color: var(--lime); }
+.hero-stat .big { display: block; font-size: clamp(1.85rem, 3.15vw, 2.45rem); line-height: 1.15; font-weight: 750; letter-spacing: -.07em; margin: .6rem 0 .45rem; white-space: nowrap; }
+.hero-stat p { margin: 0; color: #e1e9dc; font-size: .86rem; }
+section { padding: 3.6rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.intro { color: var(--muted); max-width: 77ch; margin: 1rem 0 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.panel { background: var(--card); border: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.55rem); border-radius: 9px; min-width: 0; }
+.panel p:last-child { margin-bottom: 0; }
+.panel > .label { color: var(--muted); margin: 0 0 .6rem; display: block; }
+.pool { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 1rem 0; padding: 0; list-style: none; }
+.block { text-align: center; border: 1px solid #d4ac89; background: var(--amber-soft); color: var(--amber); border-radius: 5px; padding: .64rem .1rem; font: 700 .72rem/1.4 var(--mono); }
+.block.good { background: var(--soft); border-color: #9dbfb1; color: var(--green); }
+.state { padding: .6rem .7rem; background: var(--amber-soft); color: var(--amber); font-size: .91rem; font-weight: 700; border-radius: 5px; margin-bottom: .65rem; }
+.state.good { background: var(--soft); color: var(--green); }
+.small, figcaption, .small-print { font-size: .88rem; color: var(--muted); }
+figure { margin: 0 0 1.5rem; }
+figcaption { margin-top: .72rem; }
+details { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 680; }
+details p, details ul { margin-top: .65rem; }
+code { font-family: var(--mono); font-size: .87em; overflow-wrap: anywhere; }
+.metrics { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(235px, 1fr); gap: 1rem; }
+.chart { --axis: 800; }
+.chart-row { display: grid; grid-template-columns: 4.4rem minmax(0,1fr) 4.1rem; gap: .55rem; align-items: center; font-size: .83rem; margin: .48rem 0; }
+.bar-track { display: block; height: .7rem; background: #ecece3; border-radius: 10px; }
+.bar { background: #6b776b; width: calc(var(--value) / var(--axis) * 100%); min-width: .17rem; height: 100%; display: block; border-radius: inherit; }
+.bar.on { background: var(--green); }
+.series { margin: 1rem 0 0; }
+.series + .series { border-top: 1px solid var(--line); padding-top: .65rem; }
+.series-title { font-size: .92rem; font-weight: 750; }
+.number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note-panel { background: var(--soft); border-color: #a8c8b9; }
+.note-panel .label { color: var(--green); }
+.note-panel strong { display: block; font-size: 1.56rem; line-height: 1.2; margin: 0 0 .55rem; letter-spacing: -.045em; }
+.note-panel p { font-size: .93rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin-top: .72rem; font-size: .88rem; }
+th, td { text-align: left; padding: .62rem .58rem; border-bottom: 1px solid var(--line); }
+thead th { color: var(--muted); font-weight: 650; }
+td { font-variant-numeric: tabular-nums; }
+th[scope="row"] { font-weight: 650; }
+.matrix td, .matrix thead th:not(:first-child) { text-align: right; }
+.decision { background: var(--navy); color: #fffdf6; border-radius: 10px; padding: clamp(1.35rem, 4vw, 2.5rem); margin-top: 1.3rem; }
+.decision h3 { color: var(--lime); font-size: clamp(1.3rem, 3vw, 1.85rem); }
+.decision p { max-width: 78ch; margin: .55rem 0 0; color: #e1e9dc; }
+.sources { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; margin: 1rem 0 0; }
+footer { padding: 1.2rem 0 2rem; border-top: 1px solid var(--line); }
+.skip { position: absolute; transform: translateY(-160%); background: var(--card); padding: .4rem .7rem; }
+.skip:focus { transform: translateY(0); z-index: 1; }
+@media (max-width: 740px) {
+  .wrap { width: calc(100% - 34px); }
+  .hero, .metrics { grid-template-columns: 1fr; }
+  .hero-stat { max-width: 400px; }
+  section { padding: 2.65rem 0; }
+}
+@media (max-width: 510px) {
+  .grid { grid-template-columns: 1fr; }
+  .chart-row { grid-template-columns: 3.9rem minmax(0,1fr) 3.6rem; gap: .35rem; }
+  nav { gap: .55rem .8rem; }
+  nav a:first-child { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body { background: white; font-size: 10pt; }
+  nav, .skip { display: none; }
+  .wrap { max-width: none; width: 100%; }
+  header, section { padding: 1.25rem 0; }
+  h1 { font-size: 36pt; }
+  h2 { font-size: 24pt; }
+  .panel, .decision, .chart-row { break-inside: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to case study</a>
+<div class="wrap">
+  <nav aria-label="Case study sections">
+    <a href="./">← vLLM &amp; Inference Engineering</a>
+    <a href="#mechanism">The stall</a>
+    <a href="#gpu">GPU results</a>
+    <a href="#decision">Decision</a>
+    <a href="#evidence">Evidence</a>
+  </nav>
+  <header class="hero" id="top">
+    <div>
+      <p class="eyebrow">Inference engineering · vLLM V1 and NIXL</p>
+      <h1>When one slow decoder stalls another</h1>
+      <p class="lede">A shared prefiller hit zero free KV blocks while one decoder waited to receive them. A per-decoder admission cap protected the healthy decoder in a controlled GPU run. Broader tests showed which requests paid for that protection.</p>
+    </div>
+    <aside class="hero-stat" aria-label="Main measurement">
+      <span class="label">Healthy request · Median TTFT</span>
+      <span class="big">388 → 177 ms</span>
+      <p>Fixed cap, forced registration delay, 12 matched GPU trials per setting.</p>
+    </aside>
+  </header>
+  <main id="main">
+    <section id="mechanism">
+      <h2>Why the healthy decoder waited</h2>
+      <p class="intro">One prefiller serves two decoders. In push mode, the prefiller keeps computed KV blocks until the send completes. In this reproduction, each prompt needs two of the prefiller’s four usable blocks.</p>
+      <figure aria-labelledby="pool-caption">
+        <div class="grid">
+          <article class="panel">
+            <span class="label">Stock · Healthy request arrives</span>
+            <h3>Two slow-bound prompts fill the pool</h3>
+            <ul class="pool" aria-label="Four blocks held by two requests for the slow decoder">
+              <li class="block">Slow A</li><li class="block">Slow A</li>
+              <li class="block">Slow B</li><li class="block">Slow B</li>
+            </ul>
+            <p class="state">0 free at arrival. Healthy request waits.</p>
+            <p class="small">The allocator returns no slots. The healthy request starts after Slow A’s send releases two blocks.</p>
+          </article>
+          <article class="panel">
+            <span class="label">Fixed cap · Healthy request arrives</span>
+            <h3>The cap holds Slow B at admission</h3>
+            <ul class="pool" aria-label="Two blocks held by Slow A and two allocated to the healthy request">
+              <li class="block">Slow A</li><li class="block">Slow A</li>
+              <li class="block good">Healthy</li><li class="block good">Healthy</li>
+            </ul>
+            <p class="state good">2 free at arrival. Healthy request starts.</p>
+            <p class="small">After Slow A’s send completes, the harness can admit Slow B. The stock scheduler decides when it fits.</p>
+          </article>
+        </div>
+        <figcaption id="pool-caption">Each tile is a 16-token KV block. The right panel shows the pool just after the healthy request uses the two free blocks.</figcaption>
+      </figure>
+      <details>
+        <summary>Scheduler trace and verification</summary>
+        <p>On CPU, three real V1 schedulers generated allocation and registration events. The replay supplied synthetic model output and completion notifications. On GPU, the baseline hit <code>allocate_slots</code> with zero free blocks. The capped trace showed the healthy prompt scheduled before the prefiller processed the first <code>finished_sending</code>. Both decoders received real NIXL writes.</p>
+        <p><a href="../../evidence/vllm/nixl/gpu-allocator-trace.jsonl">Read the GPU allocator trace</a></p>
+      </details>
+    </section>
+    <section id="gpu">
+      <h2>What changed on GPU</h2>
+      <p class="intro">I ran a separate timing experiment on three RTX 3060s with Qwen3-0.6B, vLLM 0.33.0, and NIXL 1.5.0. The three requests arrived at fixed times. I delayed the slow decoder’s two registrations by 250 and 500 ms, then repeated the comparison with no added delay.</p>
+      <div class="metrics">
+        <figure class="panel chart" aria-labelledby="chart-caption">
+          <h3>Median time to first token</h3>
+          <p class="small" id="chart-caption">Forced registration delay · milliseconds · shorter is faster</p>
+          <div class="series">
+            <div class="series-title">Healthy request</div>
+            <div class="chart-row"><span>Cap off</span><span class="bar-track" aria-hidden="true"><span class="bar" style="--value:388"></span></span><strong class="number">388 ms</strong></div>
+            <div class="chart-row"><span>Cap on</span><span class="bar-track" aria-hidden="true"><span class="bar on" style="--value:177"></span></span><strong class="number">177 ms</strong></div>
+          </div>
+          <div class="series">
+            <div class="series-title">Second slow request</div>
+            <div class="chart-row"><span>Cap off</span><span class="bar-track" aria-hidden="true"><span class="bar" style="--value:634"></span></span><strong class="number">634 ms</strong></div>
+            <div class="chart-row"><span>Cap on</span><span class="bar-track" aria-hidden="true"><span class="bar on" style="--value:706"></span></span><strong class="number">706 ms</strong></div>
+          </div>
+        </figure>
+        <aside class="panel note-panel">
+          <span class="label">Paired result</span>
+          <strong>211 ms earlier</strong>
+          <p>The healthy request’s median paired improvement had a 95% bootstrap interval of <b>197–216 ms earlier</b>.</p>
+          <p>With no added delay its medians were <b>206 and 202 ms</b>. The paired interval ranged from 34 ms earlier to 29 ms later.</p>
+          <p>All 144 measured responses returned eight token IDs. The IDs matched between settings.</p>
+        </aside>
+      </div>
+      <details>
+        <summary>Tail latency, streaming gaps and burst rate</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Forced-delay metric</th><th scope="col">Cap off</th><th scope="col">Cap on</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Healthy request TTFT p95</th><td>407 ms</td><td>198 ms</td></tr>
+              <tr><th scope="row">Second slow request TTFT p95</th><td>725 ms</td><td>733 ms</td></tr>
+              <tr><th scope="row">Healthy request max token gap, median</th><td>52 ms</td><td>58 ms</td></tr>
+              <tr><th scope="row">Three-request burst completion rate, median</th><td>25.9 tok/s</td><td>24.3 tok/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">The slow request’s paired interval spans zero. With 12 matched trials per profile, p95 is descriptive. Burst rate includes the injected delays. Sustained throughput and GPU utilization were outside this test.</p>
+      </details>
+    </section>
+    <section id="decision">
+      <h2>Why I stopped short of a patch</h2>
+      <p class="intro">A pressure-aware cap lifted the fixed cap when spare blocks were available. It still held a slow-bound request when the cache was tight and the healthy decoder had no work. That pointed to a second question: could the router see competing demand early enough to justify the reservation?</p>
+      <div class="panel">
+        <h3>Queue visibility helps, with a fairness cost</h3>
+        <p class="small">The CPU screen replayed 192 Azure conversation and code requests across 48 configurations with synthetic routing and transfer holds. Counts below compare start order against stock under the same conditions.</p>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead><tr><th scope="col">Admission rule</th><th scope="col">Healthy starts earlier</th><th scope="col">Slow starts later</th><th scope="col">Worst extra slow wait</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pressure only</th><td>149</td><td>97</td><td>38 passes</td></tr>
+              <tr><th scope="row">Queued demand</th><td>123</td><td>107</td><td>17 passes</td></tr>
+              <tr><th scope="row">Queued demand, three-pass ingress limit</th><td>86</td><td>84</td><td>12 passes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">The ingress limit caps how long the test rule can hold a request. Its total wait still depends on queue position and KV availability. Passes capture scheduler ordering in this replay.</p>
+      </div>
+      <div class="decision">
+        <h3>Decision · Keep the reproduction. Do not ship the cap as a default.</h3>
+        <p>The three-GPU reproduction established the failure mode raised in RFC #72414. The cap helped under deliberately tight KV capacity and slow registration. The controls showed that a default rule could shift queueing to other requests, including when spare blocks would otherwise sit idle. That evidence supports a workload-specific mitigation and a clear stopping point for this patch.</p>
+      </div>
+    </section>
+    <section id="evidence">
+      <h2>Evidence and reproduction</h2>
+      <p class="intro">The CPU replay used vLLM commit <code>dca8619564d63edb6de41a180f8a9a2fcfc83733</code>. The GPU experiments used the installed vLLM 0.33.0 wheel. The harness applied each cap outside the stock scheduler.</p>
+      <h3>Public references</h3>
+      <ul class="sources">
+        <li><a href="https://github.com/vllm-project/vllm/issues/72414">vLLM RFC #72414</a></li>
+        <li><a href="https://github.com/vllm-project/vllm/blob/dca8619564d63edb6de41a180f8a9a2fcfc83733/docs/design/nixl_kv_push_connector.md">Pinned NIXL push design</a></li>
+        <li><a href="https://github.com/Azure/AzurePublicDataset/blob/77ed9f007086c68a9780a2091a1259523fef508d/AzureLLMInferenceDataset2023.md">Azure LLM Inference Dataset 2023</a></li>
+      </ul>
+      <h3 style="margin-top: 1.15rem">Experiment data</h3>
+      <ul class="sources">
+        <li><a href="../../evidence/vllm/nixl/gpu-timing-rounds.jsonl">Raw timing rounds</a></li>
+        <li><a href="../../evidence/vllm/nixl/gpu-pressure-aware-tight.jsonl">GPU controls · four blocks</a></li>
+        <li><a href="../../evidence/vllm/nixl/gpu-pressure-aware-roomy.jsonl">GPU controls · eight blocks</a></li>
+        <li><a href="../../evidence/vllm/nixl/cpu-azure-replay-summary.json">Azure trace replay summary</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="small">vLLM NIXL push-mode investigation · December 2026</footer>
+</div>
+</body>
+</html>

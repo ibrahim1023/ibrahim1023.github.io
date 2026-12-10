@@ -1,0 +1,454 @@
+{
+  "strata": {
+    "pressure idle skewed 250": {
+      "added_passes": 39,
+      "improved": 81,
+      "max_extra": 12,
+      "max_saving": 49,
+      "requests": 132,
+      "saved_passes": 1155,
+      "stock_waited": 100,
+      "worse": 6
+    },
+    "pressure idle skewed 50": {
+      "added_passes": 6,
+      "improved": 29,
+      "max_extra": 3,
+      "max_saving": 21,
+      "requests": 132,
+      "saved_passes": 231,
+      "stock_waited": 37,
+      "worse": 3
+    },
+    "pressure idle symmetric 250": {
+      "added_passes": 30,
+      "improved": 36,
+      "max_extra": 3,
+      "max_saving": 9,
+      "requests": 132,
+      "saved_passes": 123,
+      "stock_waited": 70,
+      "worse": 16
+    },
+    "pressure idle symmetric 50": {
+      "added_passes": 3,
+      "improved": 3,
+      "max_extra": 2,
+      "max_saving": 1,
+      "requests": 132,
+      "saved_passes": 3,
+      "stock_waited": 9,
+      "worse": 2
+    },
+    "pressure slow skewed 250": {
+      "added_passes": 299,
+      "improved": 113,
+      "max_extra": 38,
+      "max_saving": 38,
+      "requests": 252,
+      "saved_passes": 1341,
+      "stock_waited": 190,
+      "worse": 39
+    },
+    "pressure slow skewed 50": {
+      "added_passes": 196,
+      "improved": 47,
+      "max_extra": 26,
+      "max_saving": 27,
+      "requests": 252,
+      "saved_passes": 538,
+      "stock_waited": 85,
+      "worse": 29
+    },
+    "pressure slow symmetric 250": {
+      "added_passes": 50,
+      "improved": 61,
+      "max_extra": 6,
+      "max_saving": 9,
+      "requests": 252,
+      "saved_passes": 217,
+      "stock_waited": 128,
+      "worse": 24
+    },
+    "pressure slow symmetric 50": {
+      "added_passes": 5,
+      "improved": 3,
+      "max_extra": 1,
+      "max_saving": 1,
+      "requests": 252,
+      "saved_passes": 3,
+      "stock_waited": 13,
+      "worse": 5
+    },
+    "queued idle skewed 250": {
+      "added_passes": 57,
+      "improved": 69,
+      "max_extra": 10,
+      "max_saving": 39,
+      "requests": 132,
+      "saved_passes": 833,
+      "stock_waited": 100,
+      "worse": 14
+    },
+    "queued idle skewed 50": {
+      "added_passes": 22,
+      "improved": 16,
+      "max_extra": 6,
+      "max_saving": 11,
+      "requests": 132,
+      "saved_passes": 99,
+      "stock_waited": 37,
+      "worse": 7
+    },
+    "queued idle symmetric 250": {
+      "added_passes": 42,
+      "improved": 32,
+      "max_extra": 6,
+      "max_saving": 9,
+      "requests": 132,
+      "saved_passes": 115,
+      "stock_waited": 70,
+      "worse": 16
+    },
+    "queued idle symmetric 50": {
+      "added_passes": 4,
+      "improved": 6,
+      "max_extra": 2,
+      "max_saving": 2,
+      "requests": 132,
+      "saved_passes": 8,
+      "stock_waited": 9,
+      "worse": 2
+    },
+    "queued slow skewed 250": {
+      "added_passes": 398,
+      "improved": 73,
+      "max_extra": 16,
+      "max_saving": 29,
+      "requests": 252,
+      "saved_passes": 822,
+      "stock_waited": 190,
+      "worse": 58
+    },
+    "queued slow skewed 50": {
+      "added_passes": 89,
+      "improved": 18,
+      "max_extra": 17,
+      "max_saving": 11,
+      "requests": 252,
+      "saved_passes": 86,
+      "stock_waited": 85,
+      "worse": 22
+    },
+    "queued slow symmetric 250": {
+      "added_passes": 49,
+      "improved": 49,
+      "max_extra": 6,
+      "max_saving": 9,
+      "requests": 252,
+      "saved_passes": 207,
+      "stock_waited": 128,
+      "worse": 26
+    },
+    "queued slow symmetric 50": {
+      "added_passes": 1,
+      "improved": 6,
+      "max_extra": 1,
+      "max_saving": 2,
+      "requests": 252,
+      "saved_passes": 8,
+      "stock_waited": 13,
+      "worse": 1
+    },
+    "queued_bounded idle skewed 250": {
+      "added_passes": 71,
+      "improved": 36,
+      "max_extra": 10,
+      "max_saving": 28,
+      "requests": 132,
+      "saved_passes": 248,
+      "stock_waited": 100,
+      "worse": 19
+    },
+    "queued_bounded idle skewed 50": {
+      "added_passes": 12,
+      "improved": 17,
+      "max_extra": 3,
+      "max_saving": 11,
+      "requests": 132,
+      "saved_passes": 88,
+      "stock_waited": 37,
+      "worse": 7
+    },
+    "queued_bounded idle symmetric 250": {
+      "added_passes": 32,
+      "improved": 27,
+      "max_extra": 3,
+      "max_saving": 8,
+      "requests": 132,
+      "saved_passes": 76,
+      "stock_waited": 70,
+      "worse": 15
+    },
+    "queued_bounded idle symmetric 50": {
+      "added_passes": 4,
+      "improved": 6,
+      "max_extra": 2,
+      "max_saving": 2,
+      "requests": 132,
+      "saved_passes": 8,
+      "stock_waited": 9,
+      "worse": 2
+    },
+    "queued_bounded slow skewed 250": {
+      "added_passes": 177,
+      "improved": 42,
+      "max_extra": 12,
+      "max_saving": 23,
+      "requests": 252,
+      "saved_passes": 262,
+      "stock_waited": 190,
+      "worse": 42
+    },
+    "queued_bounded slow skewed 50": {
+      "added_passes": 48,
+      "improved": 17,
+      "max_extra": 4,
+      "max_saving": 11,
+      "requests": 252,
+      "saved_passes": 65,
+      "stock_waited": 85,
+      "worse": 20
+    },
+    "queued_bounded slow symmetric 250": {
+      "added_passes": 34,
+      "improved": 39,
+      "max_extra": 3,
+      "max_saving": 9,
+      "requests": 252,
+      "saved_passes": 150,
+      "stock_waited": 128,
+      "worse": 21
+    },
+    "queued_bounded slow symmetric 50": {
+      "added_passes": 1,
+      "improved": 6,
+      "max_extra": 1,
+      "max_saving": 2,
+      "requests": 252,
+      "saved_passes": 8,
+      "stock_waited": 13,
+      "worse": 1
+    },
+    "stock idle skewed 250": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 132,
+      "saved_passes": 0,
+      "stock_waited": 100,
+      "worse": 0
+    },
+    "stock idle skewed 50": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 132,
+      "saved_passes": 0,
+      "stock_waited": 37,
+      "worse": 0
+    },
+    "stock idle symmetric 250": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 132,
+      "saved_passes": 0,
+      "stock_waited": 70,
+      "worse": 0
+    },
+    "stock idle symmetric 50": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 132,
+      "saved_passes": 0,
+      "stock_waited": 9,
+      "worse": 0
+    },
+    "stock slow skewed 250": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 252,
+      "saved_passes": 0,
+      "stock_waited": 190,
+      "worse": 0
+    },
+    "stock slow skewed 50": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 252,
+      "saved_passes": 0,
+      "stock_waited": 85,
+      "worse": 0
+    },
+    "stock slow symmetric 250": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 252,
+      "saved_passes": 0,
+      "stock_waited": 128,
+      "worse": 0
+    },
+    "stock slow symmetric 50": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 252,
+      "saved_passes": 0,
+      "stock_waited": 13,
+      "worse": 0
+    }
+  },
+  "totals": {
+    "pressure all": {
+      "held": 475,
+      "runs_with_holds": 41
+    },
+    "pressure idle": {
+      "added_passes": 78,
+      "improved": 149,
+      "max_extra": 12,
+      "max_saving": 49,
+      "requests": 528,
+      "saved_passes": 1512,
+      "stock_waited": 216,
+      "worse": 27
+    },
+    "pressure slow": {
+      "added_passes": 550,
+      "improved": 224,
+      "max_extra": 38,
+      "max_saving": 38,
+      "requests": 1008,
+      "saved_passes": 2099,
+      "stock_waited": 416,
+      "worse": 97
+    },
+    "queued all": {
+      "held": 318,
+      "runs_with_holds": 29
+    },
+    "queued idle": {
+      "added_passes": 125,
+      "improved": 123,
+      "max_extra": 10,
+      "max_saving": 39,
+      "requests": 528,
+      "saved_passes": 1055,
+      "stock_waited": 216,
+      "worse": 39
+    },
+    "queued slow": {
+      "added_passes": 537,
+      "improved": 146,
+      "max_extra": 17,
+      "max_saving": 29,
+      "requests": 1008,
+      "saved_passes": 1123,
+      "stock_waited": 416,
+      "worse": 107
+    },
+    "queued_bounded all": {
+      "held": 315,
+      "runs_with_holds": 29
+    },
+    "queued_bounded idle": {
+      "added_passes": 119,
+      "improved": 86,
+      "max_extra": 10,
+      "max_saving": 28,
+      "requests": 528,
+      "saved_passes": 420,
+      "stock_waited": 216,
+      "worse": 43
+    },
+    "queued_bounded slow": {
+      "added_passes": 260,
+      "improved": 104,
+      "max_extra": 12,
+      "max_saving": 23,
+      "requests": 1008,
+      "saved_passes": 485,
+      "stock_waited": 416,
+      "worse": 84
+    },
+    "stock all": {
+      "held": 0,
+      "runs_with_holds": 0
+    },
+    "stock idle": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 528,
+      "saved_passes": 0,
+      "stock_waited": 216,
+      "worse": 0
+    },
+    "stock slow": {
+      "added_passes": 0,
+      "improved": 0,
+      "max_extra": 0,
+      "max_saving": 0,
+      "requests": 1008,
+      "saved_passes": 0,
+      "stock_waited": 416,
+      "worse": 0
+    }
+  },
+  "worst_additional_wait": {
+    "pressure idle": [
+      12,
+      "conv-15492-250ms-50pct-skewed",
+      "id-8"
+    ],
+    "pressure slow": [
+      38,
+      "conv-15492-250ms-80pct-skewed",
+      "id-3"
+    ],
+    "queued idle": [
+      10,
+      "conv-9683-250ms-80pct-skewed",
+      "id-19"
+    ],
+    "queued slow": [
+      17,
+      "code-4409-50ms-80pct-skewed",
+      "id-17"
+    ],
+    "queued_bounded idle": [
+      10,
+      "conv-9683-250ms-80pct-skewed",
+      "id-19"
+    ],
+    "queued_bounded slow": [
+      12,
+      "code-1763-250ms-80pct-skewed",
+      "id-7"
+    ]
+  }
+}

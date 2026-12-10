@@ -1,0 +1,45 @@
+{"time_ns": 1050442900220583, "step": 0, "event": "pool_ready", "free": 4}
+{"time_ns": 1050446911490377, "step": 1, "event": "allocation", "request": "cmpl-warm_s-0-a0687936", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050446911808261, "step": 1, "event": "scheduled", "tokens": {"cmpl-warm_s-0-a0687936": 32}, "free": 2}
+{"time_ns": 1050447183208535, "step": 108, "event": "finished_sending", "requests": ["cmpl-warm_s-0-a0687936"], "free_before": 2, "free_after": 4}
+{"time_ns": 1050447706377860, "step": 109, "event": "allocation", "request": "cmpl-warm_i-0-af95adc8", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050447706613362, "step": 109, "event": "scheduled", "tokens": {"cmpl-warm_i-0-af95adc8": 32}, "free": 2}
+{"time_ns": 1050447916857434, "step": 203, "event": "finished_sending", "requests": ["cmpl-warm_i-0-af95adc8"], "free_before": 2, "free_after": 4}
+{"time_ns": 1050448470433670, "step": 204, "event": "allocation", "request": "cmpl-tight-1-off-s1-0-ae43084e", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050448470711420, "step": 204, "event": "scheduled", "tokens": {"cmpl-tight-1-off-s1-0-ae43084e": 32}, "free": 2}
+{"time_ns": 1050448517234202, "step": 209, "event": "allocation", "request": "cmpl-tight-1-off-s2-0-aff416ec", "free_before": 2, "free_after": 0, "succeeded": true}
+{"time_ns": 1050448517416685, "step": 209, "event": "scheduled", "tokens": {"cmpl-tight-1-off-s2-0-aff416ec": 32}, "free": 0}
+{"time_ns": 1050448585736827, "step": 216, "event": "allocation", "request": "cmpl-tight-1-off-idle-0-8b4fa9d9", "free_before": 0, "free_after": 0, "succeeded": false}
+{"time_ns": 1050448623298298, "step": 240, "event": "finished_sending", "requests": ["cmpl-tight-1-off-s1-0-ae43084e"], "free_before": 0, "free_after": 2}
+{"time_ns": 1050448624685532, "step": 241, "event": "allocation", "request": "cmpl-tight-1-off-idle-0-8b4fa9d9", "free_before": 2, "free_after": 0, "succeeded": true}
+{"time_ns": 1050448624796029, "step": 241, "event": "scheduled", "tokens": {"cmpl-tight-1-off-idle-0-8b4fa9d9": 32}, "free": 0}
+{"time_ns": 1050448702060134, "step": 253, "event": "finished_sending", "requests": ["cmpl-tight-1-off-idle-0-8b4fa9d9"], "free_before": 0, "free_after": 2}
+{"time_ns": 1050448796963902, "step": 303, "event": "finished_sending", "requests": ["cmpl-tight-1-off-s2-0-aff416ec"], "free_before": 2, "free_after": 4}
+{"time_ns": 1050449301609815, "step": 304, "event": "allocation", "request": "cmpl-tight-1-cap-s1-0-9b30832c", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050449301820685, "step": 304, "event": "scheduled", "tokens": {"cmpl-tight-1-cap-s1-0-9b30832c": 32}, "free": 2}
+{"time_ns": 1050449350291951, "step": 311, "event": "allocation", "request": "cmpl-tight-1-cap-idle-0-82dfaa37", "free_before": 2, "free_after": 0, "succeeded": true}
+{"time_ns": 1050449350713369, "step": 311, "event": "scheduled", "tokens": {"cmpl-tight-1-cap-idle-0-82dfaa37": 32}, "free": 0}
+{"time_ns": 1050449409523410, "step": 311, "event": "finished_sending", "requests": ["cmpl-tight-1-cap-s1-0-9b30832c"], "free_before": 0, "free_after": 2}
+{"time_ns": 1050449423659796, "step": 321, "event": "finished_sending", "requests": ["cmpl-tight-1-cap-idle-0-82dfaa37"], "free_before": 2, "free_after": 4}
+{"time_ns": 1050449431170374, "step": 322, "event": "allocation", "request": "cmpl-tight-1-cap-s2-0-890c7c73", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050449431277971, "step": 322, "event": "scheduled", "tokens": {"cmpl-tight-1-cap-s2-0-890c7c73": 32}, "free": 2}
+{"time_ns": 1050449532512030, "step": 352, "event": "finished_sending", "requests": ["cmpl-tight-1-cap-s2-0-890c7c73"], "free_before": 2, "free_after": 4}
+{"time_ns": 1050449897864439, "step": 353, "event": "allocation", "request": "cmpl-tight-2-cap-s1-0-87bc0666", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050449898059705, "step": 353, "event": "scheduled", "tokens": {"cmpl-tight-2-cap-s1-0-87bc0666": 32}, "free": 2}
+{"time_ns": 1050449939502997, "step": 360, "event": "allocation", "request": "cmpl-tight-2-cap-idle-0-825a6944", "free_before": 2, "free_after": 0, "succeeded": true}
+{"time_ns": 1050449939699991, "step": 360, "event": "scheduled", "tokens": {"cmpl-tight-2-cap-idle-0-825a6944": 32}, "free": 0}
+{"time_ns": 1050449979124977, "step": 360, "event": "finished_sending", "requests": ["cmpl-tight-2-cap-s1-0-87bc0666"], "free_before": 0, "free_after": 2}
+{"time_ns": 1050449994760031, "step": 371, "event": "finished_sending", "requests": ["cmpl-tight-2-cap-idle-0-825a6944"], "free_before": 2, "free_after": 4}
+{"time_ns": 1050450002488280, "step": 372, "event": "allocation", "request": "cmpl-tight-2-cap-s2-0-b9f5695f", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050450002613739, "step": 372, "event": "scheduled", "tokens": {"cmpl-tight-2-cap-s2-0-b9f5695f": 32}, "free": 2}
+{"time_ns": 1050450065557098, "step": 392, "event": "finished_sending", "requests": ["cmpl-tight-2-cap-s2-0-b9f5695f"], "free_before": 2, "free_after": 4}
+{"time_ns": 1050450403766979, "step": 393, "event": "allocation", "request": "cmpl-tight-2-off-s1-0-9178aa1a", "free_before": 4, "free_after": 2, "succeeded": true}
+{"time_ns": 1050450403945472, "step": 393, "event": "scheduled", "tokens": {"cmpl-tight-2-off-s1-0-9178aa1a": 32}, "free": 2}
+{"time_ns": 1050450452142575, "step": 398, "event": "allocation", "request": "cmpl-tight-2-off-s2-0-bdfe163c", "free_before": 2, "free_after": 0, "succeeded": true}
+{"time_ns": 1050450452402000, "step": 398, "event": "scheduled", "tokens": {"cmpl-tight-2-off-s2-0-bdfe163c": 32}, "free": 0}
+{"time_ns": 1050450513841862, "step": 404, "event": "allocation", "request": "cmpl-tight-2-off-idle-0-a3e589fa", "free_before": 0, "free_after": 0, "succeeded": false}
+{"time_ns": 1050450556806457, "step": 427, "event": "finished_sending", "requests": ["cmpl-tight-2-off-s1-0-9178aa1a"], "free_before": 0, "free_after": 2}
+{"time_ns": 1050450558247399, "step": 428, "event": "allocation", "request": "cmpl-tight-2-off-idle-0-a3e589fa", "free_before": 2, "free_after": 0, "succeeded": true}
+{"time_ns": 1050450558474858, "step": 428, "event": "scheduled", "tokens": {"cmpl-tight-2-off-idle-0-a3e589fa": 32}, "free": 0}
+{"time_ns": 1050450627852727, "step": 437, "event": "finished_sending", "requests": ["cmpl-tight-2-off-idle-0-a3e589fa"], "free_before": 0, "free_after": 2}
+{"time_ns": 1050450704903157, "step": 478, "event": "finished_sending", "requests": ["cmpl-tight-2-off-s2-0-bdfe163c"], "free_before": 2, "free_after": 4}

@@ -29,6 +29,15 @@ export function InferenceCaseStudy() {
         <p>In this workload, lowering the stock vLLM batch budget made streams pause for less time, but long prompts waited longer for their first token and overall throughput dipped.</p>
       </div></section>
       <section className={styles.storyRow}>
+        <h2>When one slow decoder stalls another</h2>
+        <div>
+          <p>In a controlled test on three RTX 3060s, a per-decoder admission cap reduced median time to first token from 388 to 177 ms for a request headed to a healthy decoder. The follow-up showed where the rule would hold other work unnecessarily.</p>
+          <div className={styles.links}>
+            <a href={withBasePath("/projects/inference/nixl-contention.html")}>Read the NIXL case study ↗</a>
+          </div>
+        </div>
+      </section>
+      <section className={styles.storyRow}>
         <h2>Further reading</h2>
         <div>
           <div className={styles.links}>
